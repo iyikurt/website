@@ -30,10 +30,21 @@ INSTALL_CODE = <<-'TXT'
   export PATH="$HOME/.local/bin:$PATH"
   TXT
 INSTALL_OUTPUT = <<-'TXT'
-  kurt 0.1.0
+  kurt 0.5.0
   TXT
 INSTALL_BODY = <<-'TXT'
-  <ul><li><strong>iyi 0.21.0 or later.</strong> Tried with 0.22.0.</li><li><strong>A C compiler.</strong> <code>cc</code> links the program and the SQLite bindings.</li><li><strong>SQLite.</strong> macOS already has it. PostgreSQL is optional, through <code>DATABASE_URL</code>.</li></ul><p>Kurt is an iyi package, <code>github.com/iyikurt/kurt</code>, versioned by git tags. <code>kurt new</code> writes its own version into the application's <code>iyi.mod</code>, and iyi fetches the package on the first build. <code>KURT_PATH=~/src/kurt kurt new app</code> builds against your checkout instead.</p>
+  <p>The listing above is for macOS and Linux. Windows has its own steps below. Every system needs <strong>iyi 0.21.0 or later</strong> (<a href="https://iyi.dev/install/">install it first</a>; tried with 0.22.0) and a C compiler, which iyi links with. PostgreSQL is optional, through <code>DATABASE_URL</code>.</p>
+  <h3 class="h3">macOS</h3>
+  <ul><li><strong>A C compiler.</strong> <code>xcode-select --install</code> installs the command line tools.</li><li><strong>SQLite.</strong> macOS already has it.</li></ul>
+  <h3 class="h3">Linux</h3>
+  <ul><li><strong>A C compiler and make.</strong> On Debian and Ubuntu: <code>sudo apt install build-essential git</code>.</li><li><strong>SQLite's headers.</strong> <code>sudo apt install libsqlite3-dev</code>.</li></ul>
+  <h3 class="h3">Windows</h3>
+  <ul><li><strong>The Visual C++ build tools.</strong> Install the <a href="https://aka.ms/vs/17/release/vs_BuildTools.exe">Visual Studio Build Tools</a> with the workload "Desktop development with C++"; iyi links with them.</li><li><strong>No make needed.</strong> One PowerShell script builds <code>kurt.exe</code>, fetches SQLite's DLL, and puts <code>bin\</code> on your user <code>PATH</code>.</li></ul>
+  <pre>git clone https://github.com/iyikurt/kurt.git
+  cd kurt
+  powershell -ExecutionPolicy Bypass -File script\windows.ps1</pre>
+  <p>Open a new terminal afterwards, so it sees the new <code>PATH</code>, and run <code>kurt version</code>. With GNU make installed, <code>make install</code> does the same.</p>
+  <p>Kurt is an iyi package, <code>github.com/iyikurt/kurt</code>, versioned by git tags. <code>kurt new</code> writes its own version into the application's <code>iyi.mod</code>, and iyi fetches the package on the first build. <code>KURT_PATH=~/src/kurt kurt new app</code> builds against your checkout instead.</p>
   TXT
 
 # new
@@ -496,7 +507,7 @@ BUILD_BODY = <<-'TXT'
 # shareable, unchanging value may be read by all of them.
 TOPICS = List.new([
   Topic.new("install", "Start",
-    "Install Kurt from source, next to iyi.",
+    "Install Kurt from source on macOS, Linux or Windows, next to iyi.",
     "sh", INSTALL_CODE, "kurt version", INSTALL_OUTPUT, INSTALL_BODY,
     "kurt version", "It prints its version when it is on your PATH."),
   Topic.new("new", "Start",

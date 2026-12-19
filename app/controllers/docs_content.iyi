@@ -24,27 +24,18 @@ end
 
 # install
 INSTALL_CODE = <<-'TXT'
-  git clone https://github.com/iyikurt/kurt.git ~/src/kurt
-  cd ~/src/kurt
-  make install                 # links bin/kurt into ~/.local/bin
-  export PATH="$HOME/.local/bin:$PATH"
+  curl -fsSL https://raw.githubusercontent.com/iyikurt/kurt/main/install.sh | sh
   TXT
 INSTALL_OUTPUT = <<-'TXT'
   kurt 0.5.0
   TXT
 INSTALL_BODY = <<-'TXT'
-  <p>The listing above is for macOS and Linux. Windows has its own steps below. Every system needs <strong>iyi 0.21.0 or later</strong> (<a href="https://iyi.dev/install/">install it first</a>; tried with 0.22.0) and a C compiler, which iyi links with. PostgreSQL is optional, through <code>DATABASE_URL</code>.</p>
-  <h3 class="h3">macOS</h3>
-  <ul><li><strong>A C compiler.</strong> <code>xcode-select --install</code> installs the command line tools.</li><li><strong>SQLite.</strong> macOS already has it.</li></ul>
-  <h3 class="h3">Linux</h3>
-  <ul><li><strong>A C compiler and make.</strong> On Debian and Ubuntu: <code>sudo apt install build-essential git</code>.</li><li><strong>SQLite's headers.</strong> <code>sudo apt install libsqlite3-dev</code>.</li></ul>
-  <h3 class="h3">Windows</h3>
-  <ul><li><strong>The Visual C++ build tools.</strong> Install the <a href="https://aka.ms/vs/17/release/vs_BuildTools.exe">Visual Studio Build Tools</a> with the workload "Desktop development with C++"; iyi links with them.</li><li><strong>No make needed.</strong> One PowerShell script builds <code>kurt.exe</code>, fetches SQLite's DLL, and puts <code>bin\</code> on your user <code>PATH</code>.</li></ul>
-  <pre>git clone https://github.com/iyikurt/kurt.git
-  cd kurt
-  powershell -ExecutionPolicy Bypass -File script\windows.ps1</pre>
-  <p>Open a new terminal afterwards, so it sees the new <code>PATH</code>, and run <code>kurt version</code>. With GNU make installed, <code>make install</code> does the same.</p>
-  <p>Kurt is an iyi package, <code>github.com/iyikurt/kurt</code>, versioned by git tags. <code>kurt new</code> writes its own version into the application's <code>iyi.mod</code>, and iyi fetches the package on the first build. <code>KURT_PATH=~/src/kurt kurt new app</code> builds against your checkout instead.</p>
+  <p>That is macOS and Linux. On Windows, in PowerShell:</p>
+  <pre>irm https://raw.githubusercontent.com/iyikurt/kurt/main/install.ps1 | iex</pre>
+  <p>Either one checks what building needs, installs iyi with iyi's own installer when it is missing, clones the latest release of Kurt, builds it and puts <code>kurt</code> on your <code>PATH</code>. Open a new terminal afterwards. <code>KURT_VERSION=v0.5.0</code> installs another release.</p>
+  <p>What has to be there first:</p>
+  <ul><li><strong>macOS:</strong> the command line tools, <code>xcode-select --install</code>.</li><li><strong>Linux:</strong> <code>git</code>, a C compiler and SQLite's headers. On Debian and Ubuntu: <code>sudo apt install build-essential git libsqlite3-dev</code>.</li><li><strong>Windows:</strong> <code>git</code> and the <a href="https://aka.ms/vs/17/release/vs_BuildTools.exe">Visual Studio Build Tools</a> with "Desktop development with C++", which iyi links with.</li></ul>
+  <p>Kurt is an iyi package, <code>github.com/iyikurt/kurt</code>, versioned by git tags. <code>kurt new</code> writes its own version into the application's <code>iyi.mod</code>, and iyi fetches the package on the first build.</p>
   TXT
 
 # new
@@ -507,7 +498,7 @@ BUILD_BODY = <<-'TXT'
 # shareable, unchanging value may be read by all of them.
 TOPICS = List.new([
   Topic.new("install", "Start",
-    "Install Kurt from source on macOS, Linux or Windows, next to iyi.",
+    "Install Kurt with one line, on macOS, Linux or Windows.",
     "sh", INSTALL_CODE, "kurt version", INSTALL_OUTPUT, INSTALL_BODY,
     "kurt version", "It prints its version when it is on your PATH."),
   Topic.new("new", "Start",
